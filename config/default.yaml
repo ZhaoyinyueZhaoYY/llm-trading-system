@@ -1,0 +1,106 @@
+system:
+  name: "A股量化交易系统"
+  log_level: "INFO"
+  timezone: "Asia/Shanghai"
+
+llm:
+  default_provider: "deepseek"
+  providers:
+    claude:
+      model: "claude-sonnet-4-5-20250929"
+      max_tokens: 40960
+    deepseek:
+      base_url: "https://api.deepseek.com/v1"
+      model: "deepseek-chat"
+      max_tokens: 40960
+    mimo:
+      base_url: "https://token-plan-sgp.xiaomimimo.com/anthropic"
+      model: "mimo-v2.5-pro"
+      max_tokens: 40960
+
+knowledge:
+  vector_db_path: "./data/chromadb"
+  collection_name: "trading_knowledge"
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 5
+  embedding_model: "shibing624/text2vec-base-chinese"
+
+signals:
+  nga:
+    users: []
+
+strategy:
+  trend:
+    max_position_pct: 0.3
+    stop_loss_pct: 0.05
+    take_profit_pct: 0.15
+    trailing_stop_pct: 0.03
+  short:
+    max_position_pct: 0.1
+    stop_loss_pct: 0.03
+    take_profit_pct: 0.08
+    max_hold_days: 3
+  t_plus_zero:
+    enabled: true
+    timeframe: "5m"
+    atr_period: 14
+    deviation_k: 2.0
+    max_t_per_day: 3
+    t_position_ratio: 0.33
+    close_before: "14:50"
+    confirm_rsi: true
+    confirm_volume: true
+    rsi_oversold: 30
+    rsi_overbought: 70
+
+risk:
+  max_total_position_pct: 0.8
+  max_single_position_pct: 0.3
+  max_daily_loss_pct: 0.03
+  max_drawdown_pct: 0.10
+  min_cash_reserve_pct: 0.1
+
+broker:
+  mode: "paper"
+  qmt:
+    userdata_path: ""
+    session_id: 0
+    accounts:
+      trend:
+        account_id: ""
+        account_type: "STOCK"
+      short:
+        account_id: ""
+        account_type: "STOCK"
+
+data:
+  realtime:
+    provider: "xtdata"
+  history:
+    provider: "tushare"
+    token: ""
+  fallback:
+    provider: "akshare"
+
+notify:
+  channels:
+    wecom:
+      enabled: false
+      webhook_url: ""
+    dingtalk:
+      enabled: false
+      webhook_url: ""
+    serverchan:
+      enabled: false
+      send_key: ""
+
+scheduler:
+  trading_hours:
+    morning: ["09:30", "11:30"]
+    afternoon: ["13:00", "15:00"]
+  pre_market: "09:15"
+  post_market: "15:30"
+  signal_check_interval: 300
+  strategy_run_interval: 60
+  risk_check_interval: 30
